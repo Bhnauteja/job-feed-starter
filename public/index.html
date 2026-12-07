@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pehla Kadam · Fresher Job Feed</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Pehla Kadam · Entry-Level Board</p>
+      <h1>Fresher Job Feed</h1>
+      <p class="subtitle">Verified 0–1 year &amp; internship openings across India, deduplicated and sorted newest first.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="filter-heading" class="filter-panel">
+      <h2 id="filter-heading" class="visually-hidden">Filter jobs</h2>
+      <search>
+        <form id="filter-form" action="/jobs" method="GET" class="filter-form">
+          <div class="field">
+            <label for="search-input">Role or keyword</label>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              placeholder="e.g. analyst, developer, intern"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
+            >
+          </div>
+
+          <div class="field">
+            <label for="city-select">City</label>
+            <select id="city-select" name="city">
+              <option value="">All cities</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Filter jobs</button>
+            <button type="button" id="reset-btn" class="btn btn-secondary" hidden>Clear</button>
+          </div>
+        </form>
+      </search>
+    </section>
+
+    <div class="results-bar">
+      <p id="results-status" class="results-status" role="status" aria-live="polite">Loading fresher jobs…</p>
+      <p id="data-source" class="data-source" aria-hidden="true"></p>
+    </div>
+
+    <section aria-label="Job listings" class="feed-section">
+      <ul id="job-list" class="job-list"></ul>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No fresher jobs match your current filters.</p>
+        <button type="button" id="empty-reset-btn" class="btn btn-secondary">Show all fresher jobs</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Pehla Kadam · Fresher-ready roles (0–1 yr experience).</p>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
+
