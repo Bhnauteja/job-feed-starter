@@ -95,7 +95,8 @@
     }
 
     if (!staticJobsCache) {
-      const res = await fetch("./data/jobs.json");
+      let res = await fetch("./data/jobs.json");
+      if (!res.ok) res = await fetch("../data/jobs.json");
       if (!res.ok) throw new Error("Unable to load job data");
       staticJobsCache = await res.json();
     }
