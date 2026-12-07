@@ -1,7 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/jobs", "destination": "/api/index" },
-    { "source": "/health", "destination": "/api/index" }
-  ]
-}
-
